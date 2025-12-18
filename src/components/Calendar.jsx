@@ -1,8 +1,8 @@
-import React, { useCallback, useMemo } from 'react';
+import React, { useState, useCallback, useMemo } from 'react';
 import { Calendar as BigCalendar, momentLocalizer } from 'react-big-calendar';
 import moment from 'moment';
 import { useDispatch, useSelector } from 'react-redux';
-import { selectDate, selectDatesWithData } from '../redux/calendarSlice';
+import { selectDate, selectDatesWithData, openAddDataModal } from '../redux/calendarSlice';
 import 'react-big-calendar/lib/css/react-big-calendar.css';
 import './Calendar.css';
 
@@ -12,6 +12,10 @@ const localizer = momentLocalizer(moment);
 const Calendar = () => {
   const dispatch = useDispatch();
   const datesWithData = useSelector(selectDatesWithData);
+
+  // State for calendar navigation and view
+  const [currentDate, setCurrentDate] = useState(new Date());
+  const [currentView, setCurrentView] = useState('month');
 
   // Convert date string (DD-MM-YYYY) to Date object
   const parseDateString = (dateStr) => {
@@ -48,6 +52,21 @@ const Calendar = () => {
     dispatch(selectDate(dateKey));
   }, [dispatch]);
 
+  // Handle navigation (Today, Back, Next buttons)
+  const handleNavigate = useCallback((newDate) => {
+    setCurrentDate(newDate);
+  }, []);
+
+  // Handle view change (Month, Week, Day buttons)
+  const handleViewChange = useCallback((newView) => {
+    setCurrentView(newView);
+  }, []);
+
+  // Handle Add Data button click
+  const handleAddData = () => {
+    dispatch(openAddDataModal(null));
+  };
+
   // Custom day cell styling to highlight dates with data
   const dayPropGetter = useCallback((date) => {
     if (hasDataForDate(date)) {
@@ -76,8 +95,15 @@ const Calendar = () => {
 
   return (
     <div className="calendar-container">
-      <h1 className="calendar-title">User Metrics Calendar</h1>
-      <p className="calendar-subtitle">Click on any date to view user metrics. Highlighted dates have data available.</p>
+      <div className="calendar-header">
+        <div className="header-content">
+          <h1 className="calendar-title">User Metrics Calendar</h1>
+          <p className="calendar-subtitle">Click on any date to view user metrics</p>
+        </div>
+        <button className="add-data-btn" onClick={handleAddData}>
+          + Add Data
+        </button>
+      </div>
       <BigCalendar
         localizer={localizer}
         events={events}
@@ -85,6 +111,10 @@ const Calendar = () => {
         endAccessor="end"
         style={{ height: 600 }}
         selectable
+        date={currentDate}
+        view={currentView}
+        onNavigate={handleNavigate}
+        onView={handleViewChange}
         onSelectSlot={handleSelectSlot}
         onSelectEvent={(event) => {
           const dateKey = formatDateToString(event.start);
@@ -92,9 +122,18 @@ const Calendar = () => {
         }}
         dayPropGetter={dayPropGetter}
         views={['month', 'week', 'day']}
-        defaultView="month"
         popup
       />
+      <div className="calendar-legend">
+        <div className="legend-item">
+          <div className="legend-color data-available"></div>
+          <span>Data Available</span>
+        </div>
+        <div className="legend-item">
+          <div className="legend-color today"></div>
+          <span>Today</span>
+        </div>
+      </div>
     </div>
   );
 };

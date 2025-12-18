@@ -46,23 +46,23 @@ const DataPopup = () => {
     const labels = selectedDateData.map((item) => Object.keys(item)[0]);
     const values = selectedDateData.map((item) => Object.values(item)[0]);
 
-    // Generate colors for each bar
+    // Google standard colors for each bar
     const backgroundColors = [
-      'rgba(74, 144, 217, 0.8)',
-      'rgba(80, 200, 120, 0.8)',
-      'rgba(255, 159, 64, 0.8)',
-      'rgba(255, 99, 132, 0.8)',
-      'rgba(153, 102, 255, 0.8)',
-      'rgba(255, 205, 86, 0.8)',
+      '#4285f4', // Google Blue
+      '#34a853', // Google Green
+      '#fbbc04', // Google Yellow
+      '#ea4335', // Google Red
+      '#9c27b0', // Purple
+      '#00acc1', // Cyan
     ];
 
     const borderColors = [
-      'rgba(74, 144, 217, 1)',
-      'rgba(80, 200, 120, 1)',
-      'rgba(255, 159, 64, 1)',
-      'rgba(255, 99, 132, 1)',
-      'rgba(153, 102, 255, 1)',
-      'rgba(255, 205, 86, 1)',
+      '#1a73e8',
+      '#1e8e3e',
+      '#f9a825',
+      '#d93025',
+      '#7b1fa2',
+      '#00838f',
     ];
 
     return {
@@ -80,7 +80,7 @@ const DataPopup = () => {
     };
   }, [selectedDateData, hasData]);
 
-  // Chart options
+  // Chart options - Google style
   const chartOptions = {
     responsive: true,
     maintainAspectRatio: false,
@@ -90,23 +90,30 @@ const DataPopup = () => {
       },
       title: {
         display: true,
-        text: `User Metrics for ${selectedDate}`,
+        text: 'User Metrics',
         font: {
-          size: 16,
-          weight: 'bold',
+          size: 14,
+          weight: '500',
+          family: "'Google Sans', 'Roboto', sans-serif",
         },
-        color: '#333',
+        color: '#202124',
+        padding: {
+          bottom: 20,
+        },
       },
       tooltip: {
-        backgroundColor: 'rgba(0, 0, 0, 0.8)',
+        backgroundColor: '#202124',
         titleFont: {
-          size: 14,
+          size: 13,
+          family: "'Google Sans', 'Roboto', sans-serif",
         },
         bodyFont: {
-          size: 13,
+          size: 12,
+          family: "'Google Sans', 'Roboto', sans-serif",
         },
-        padding: 12,
-        cornerRadius: 8,
+        padding: 10,
+        cornerRadius: 4,
+        displayColors: true,
       },
     },
     scales: {
@@ -116,23 +123,33 @@ const DataPopup = () => {
         },
         ticks: {
           font: {
-            size: 12,
+            size: 11,
             weight: '500',
+            family: "'Google Sans', 'Roboto', sans-serif",
           },
-          color: '#555',
+          color: '#5f6368',
+        },
+        border: {
+          display: false,
         },
       },
       y: {
         beginAtZero: true,
         grid: {
-          color: 'rgba(0, 0, 0, 0.1)',
+          color: '#e0e0e0',
+          drawBorder: false,
         },
         ticks: {
           font: {
-            size: 12,
+            size: 11,
+            family: "'Google Sans', 'Roboto', sans-serif",
           },
-          color: '#555',
-          stepSize: 1,
+          color: '#5f6368',
+          stepSize: 2,
+          padding: 8,
+        },
+        border: {
+          display: false,
         },
       },
     },

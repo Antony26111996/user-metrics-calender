@@ -5,7 +5,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.6);
+  background-color: rgba(32, 33, 36, 0.6);
   display: flex;
   justify-content: center;
   align-items: center;
@@ -25,10 +25,12 @@
 /* Popup Container */
 .popup-container {
   background-color: #fff;
-  border-radius: 12px;
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  box-shadow: 0 24px 38px 3px rgba(0, 0, 0, 0.14),
+              0 9px 46px 8px rgba(0, 0, 0, 0.12),
+              0 11px 15px -7px rgba(0, 0, 0, 0.2);
   width: 90%;
-  max-width: 600px;
+  max-width: 500px;
   max-height: 90vh;
   overflow: hidden;
   position: relative;
@@ -49,46 +51,58 @@
 /* Close Button */
 .popup-close-btn {
   position: absolute;
-  top: 10px;
-  right: 15px;
-  background: none;
+  top: 12px;
+  right: 12px;
+  background: #ffffff;
   border: none;
-  font-size: 28px;
-  color: #666;
+  font-size: 20px;
+  color: #1a73e8;
   cursor: pointer;
-  padding: 5px 10px;
+  padding: 0;
   line-height: 1;
-  transition: color 0.2s ease;
+  transition: all 0.2s ease;
   z-index: 10;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
 }
 
 .popup-close-btn:hover {
-  color: #333;
+  background: #f1f3f4;
+  color: #ea4335;
+  transform: scale(1.1);
 }
 
 /* Popup Header */
 .popup-header {
-  background: linear-gradient(135deg, #4a90d9 0%, #357abd 100%);
+  background: #1a73e8;
   color: white;
-  padding: 20px 25px;
+  padding: 24px;
   text-align: center;
 }
 
 .popup-header h2 {
   margin: 0;
-  font-size: 1.4rem;
-  font-weight: 600;
+  font-size: 1.25rem;
+  font-weight: 500;
 }
 
 /* Popup Content */
 .popup-content {
-  padding: 25px;
+  padding: 24px;
+  background: #ffffff;
 }
 
 /* Chart Container */
 .chart-container {
-  height: 350px;
+  height: 300px;
   width: 100%;
+  padding: 10px;
 }
 
 /* No Data Warning */
@@ -98,26 +112,29 @@
 }
 
 .warning-icon {
-  font-size: 60px;
-  color: #ffc107;
-  margin-bottom: 15px;
+  font-size: 64px;
+  color: #fbbc04;
+  margin-bottom: 16px;
+  display: block;
 }
 
 .no-data-warning h3 {
-  color: #333;
-  font-size: 1.5rem;
-  margin: 0 0 15px 0;
+  color: #202124;
+  font-size: 1.25rem;
+  margin: 0 0 12px 0;
+  font-weight: 500;
 }
 
 .no-data-warning p {
-  color: #666;
-  font-size: 1rem;
+  color: #5f6368;
+  font-size: 0.95rem;
   margin: 0;
-  line-height: 1.6;
+  line-height: 1.5;
 }
 
 .no-data-warning strong {
-  color: #4a90d9;
+  color: #1a73e8;
+  font-weight: 500;
 }
 
 /* Responsive Design */
@@ -128,11 +145,11 @@
   }
 
   .popup-header {
-    padding: 15px 20px;
+    padding: 20px;
   }
 
   .popup-header h2 {
-    font-size: 1.2rem;
+    font-size: 1.1rem;
   }
 
   .popup-content {
@@ -140,7 +157,7 @@
   }
 
   .chart-container {
-    height: 280px;
+    height: 260px;
   }
 
   .warning-icon {
@@ -148,11 +165,11 @@
   }
 
   .no-data-warning h3 {
-    font-size: 1.3rem;
+    font-size: 1.1rem;
   }
 
   .no-data-warning p {
-    font-size: 0.95rem;
+    font-size: 0.9rem;
   }
 }
 
@@ -163,12 +180,22 @@
   }
 
   .popup-close-btn {
-    font-size: 24px;
+    font-size: 20px;
     top: 8px;
-    right: 10px;
+    right: 8px;
+    width: 32px;
+    height: 32px;
+  }
+
+  .popup-header {
+    padding: 16px;
   }
 
   .chart-container {
-    height: 250px;
+    height: 220px;
+  }
+
+  .no-data-warning {
+    padding: 30px 15px;
   }
 }

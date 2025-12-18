@@ -1,6 +1,7 @@
 import React from 'react';
 import Calendar from './components/Calendar';
 import DataPopup from './components/DataPopup';
+import AddDataModal from './components/AddDataModal';
 import './App.css';
 
 function App() {
@@ -8,6 +9,7 @@ function App() {
     <div className="App">
       <Calendar />
       <DataPopup />
+      <AddDataModal />
     </div>
   );
 }
