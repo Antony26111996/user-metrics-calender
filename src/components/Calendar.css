@@ -1,0 +1,158 @@
+.calendar-container {
+  padding: 20px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.calendar-title {
+  text-align: center;
+  color: #333;
+  margin-bottom: 10px;
+  font-size: 2rem;
+}
+
+.calendar-subtitle {
+  text-align: center;
+  color: #666;
+  margin-bottom: 20px;
+  font-size: 1rem;
+}
+
+/* Highlight dates that have data */
+.rbc-day-bg.has-data {
+  background-color: #e6f3ff !important;
+  border: 2px solid #4a90d9 !important;
+}
+
+/* Style for events (data indicators) */
+.rbc-event {
+  background-color: #4a90d9 !important;
+  border: none !important;
+  border-radius: 4px !important;
+  font-size: 0.75rem !important;
+  padding: 2px 5px !important;
+}
+
+.rbc-event:hover {
+  background-color: #357abd !important;
+}
+
+/* Selected date styling */
+.rbc-selected {
+  background-color: #4a90d9 !important;
+}
+
+/* Today's date styling */
+.rbc-today {
+  background-color: #fff3e0 !important;
+}
+
+/* Calendar header styling */
+.rbc-toolbar {
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.rbc-toolbar button {
+  color: #333;
+  border: 1px solid #ddd;
+  padding: 8px 16px;
+  border-radius: 4px;
+  background-color: #fff;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rbc-toolbar button:hover {
+  background-color: #f5f5f5;
+  border-color: #4a90d9;
+}
+
+.rbc-toolbar button.rbc-active {
+  background-color: #4a90d9;
+  color: white;
+  border-color: #4a90d9;
+}
+
+/* Month view cell styling */
+.rbc-month-view {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rbc-header {
+  padding: 10px;
+  background-color: #f8f9fa;
+  font-weight: 600;
+  color: #333;
+}
+
+.rbc-date-cell {
+  padding: 5px;
+  text-align: right;
+}
+
+.rbc-date-cell > a {
+  color: #333;
+  font-weight: 500;
+}
+
+/* Off-range dates (previous/next month) */
+.rbc-off-range-bg {
+  background-color: #f9f9f9;
+}
+
+.rbc-off-range {
+  color: #999;
+}
+
+/* Clickable day cells */
+.rbc-day-bg {
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.rbc-day-bg:hover {
+  background-color: #f0f7ff !important;
+}
+
+/* Week and Day view styling */
+.rbc-time-view {
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.rbc-time-header {
+  background-color: #f8f9fa;
+}
+
+.rbc-timeslot-group {
+  min-height: 60px;
+}
+
+/* Responsive design */
+@media (max-width: 768px) {
+  .calendar-container {
+    padding: 10px;
+  }
+
+  .calendar-title {
+    font-size: 1.5rem;
+  }
+
+  .calendar-subtitle {
+    font-size: 0.9rem;
+  }
+
+  .rbc-toolbar {
+    justify-content: center;
+  }
+
+  .rbc-toolbar button {
+    padding: 6px 12px;
+    font-size: 0.9rem;
+  }
+}
